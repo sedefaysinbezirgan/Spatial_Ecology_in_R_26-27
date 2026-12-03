@@ -5,6 +5,11 @@
 library(hexbin)
 library(terra)
 library(imageRy)
+library(ggplot2)
+library(viridis)
+
+# setwd("C://yourname..../Desktop")
+setwd("~/Desktop/")
 
 # Importing data
 im.list()
@@ -58,3 +63,36 @@ ggplot(rn, aes(x=x, y=y)) +
 ggplot(rn, aes(x=x, y=y)) +
   geom_hex() +
   coord_fixed()
+
+# Hexagon binning plot
+ggplot(rn, aes(x=x, y=y)) +
+  geom_hex() +
+  coord_fixed() 
+
+# Changing the legend
+ggplot(rn, aes(x=x, y=y)) +
+  geom_hex() +
+  coord_fixed() +
+  scale_fill_viridis(option="mako")
+
+# Changing the diection o fcolors
+ggplot(rn, aes(x=x, y=y)) +
+  geom_hex() +
+  coord_fixed() +
+  scale_fill_viridis(option="mako", direction=-1)
+
+# Export the plot in pdf
+pdf("hexagons.pdf")
+ggplot(rn, aes(x=x, y=y)) +
+  geom_hex() +
+  coord_fixed() +
+  scale_fill_viridis(option="mako", direction=-1)
+dev.off()
+
+# Export to jpg
+jpeg("hexagons.jpg")
+ggplot(rn, aes(x=x, y=y)) +
+  geom_hex() +
+  coord_fixed() +
+  scale_fill_viridis(option="mako", direction=-1)
+dev.off()
